@@ -1,4 +1,6 @@
 import { resolveReleaseArtwork, resolveTrackAudio } from "./media-provider.js?v=20261223-1";
+import { loadCues, loadLevels, makeClock, valueAt } from "./levels.js?v=20261223-2";
+import { createWaveform } from "./waveform.js?v=20261223-2";
 
 const elements = {
   audio: document.querySelector("#audio"),
@@ -23,6 +25,8 @@ const elements = {
   signalValue: document.querySelector("#signal-value"),
   waveformCanvas: document.querySelector("#waveform-canvas"),
   frequencyCanvas: document.querySelector("#frequency-canvas"),
+  hourCanvas: document.querySelector("#hour-canvas"),
+  seekLane: document.querySelector("#seek-lane"),
   disc: document.querySelector("#compact-disc"),
   discArt: document.querySelector("#disc-art"),
   discRelease: document.querySelector("#disc-release"),
@@ -50,6 +54,14 @@ const state = {
   frequencyData: null,
   waveformData: null,
   signalLevel: 0,
+  // the real displays: the episode's levels file, played back by the audio clock (levels.js, waveform.js)
+  levels: null,
+  levelsState: "missing",
+  loadAbort: null,
+  wave: null,
+  clock: null,
+  colors: { accent: "#53bde6", highlight: "#e0f8ff" },
+  frequencyRest: "",
   playbackPromise: null,
   raf: 0,
   reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -141,13 +153,16 @@ function applyTrack(index, { autoplay = false, updateUrl = true } = {}) {
   document.documentElement.style.setProperty("--track-highlight", palette.highlight);
   document.documentElement.style.setProperty("--track-art", `url("${artwork}")`);
   elements.themeColor.setAttribute("content", palette.background);
+  state.colors = { accent: palette.accent, highlight: palette.highlight };
+  state.wave?.setColors(state.colors);
+  loadTrackData(track);
 
   elements.seek.value = "0";
   elements.elapsed.textContent = "0:00";
   elements.audio.src = resolveTrackAudio(state.catalog, track);
   elements.audio.load();
   setStatus("Archive loaded");
-  document.title = `${track.title} — Night Transmission · RG Player`;
+  document.title = `${track.title} — Night Transmission · 4o's Podcast`;
   updateMediaSession(track, release, artwork);
   persistTrack(track);
 
@@ -281,105 +296,92 @@ function cssColor(name, fallback) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 }
 
-function drawWaveform() {
-  const canvas = elements.waveformCanvas;
-  const { width, height, dpr } = fitCanvas(canvas);
-  const ctx = canvas.getContext("2d");
-  const accent = cssColor("--track-accent", "#53bde6");
-  const highlight = cssColor("--track-highlight", "#e0f8ff");
-  ctx.clearRect(0, 0, width, height);
-  ctx.strokeStyle = "rgba(169,243,255,.12)";
-  ctx.lineWidth = dpr;
-  for (let row = 1; row < 4; row += 1) {
-    const y = (height / 4) * row;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(width, y);
-    ctx.stroke();
-  }
-
-  ctx.beginPath();
-  const data = state.waveformData;
-  let points;
-  if (state.analyser && data && !elements.audio.paused) {
-    state.analyser.getByteTimeDomainData(data);
-    points = data;
-  } else if (!elements.audio.paused) {
-    const t = elements.audio.currentTime || 0;
-    points = new Uint8Array(96);
-    for (let i = 0; i < 96; i += 1) {
-      const env = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.8 + i * 0.08));
-      const v = Math.sin(t * 14 + i * 0.42) * 0.6 + Math.sin(t * 27 - i * 0.25) * 0.4;
-      points[i] = Math.max(0, Math.min(255, Math.round(128 + v * env * 44)));
-    }
-  } else {
-    points = new Uint8Array(96).fill(128);
-  }
-  for (let i = 0; i < points.length; i += 1) {
-    const x = (i / (points.length - 1)) * width;
-    const normalized = (points[i] - 128) / 128;
-    const y = height / 2 + normalized * height * .38;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.strokeStyle = highlight;
-  ctx.lineWidth = Math.max(1.2 * dpr, 1);
-  ctx.shadowColor = accent;
-  ctx.shadowBlur = 10 * dpr;
-  ctx.stroke();
-  ctx.shadowBlur = 0;
+function totalSeconds() {
+  if (Number.isFinite(elements.audio.duration)) return elements.audio.duration;
+  return (state.catalog?.tracks?.[state.currentIndex]?.durationMs || 0) / 1000;
 }
 
-function drawFrequency() {
+// What the panel's corner says. It only says LIVE when the bars on screen are the real audio.
+function showWaveState() {
+  const playing = !elements.audio.paused;
+  if (state.levelsState === "missing") elements.waveformState.textContent = "NO LEVEL DATA";
+  else if (state.levelsState === "loading") elements.waveformState.textContent = playing ? "TUNING >>>" : "STANDBY >>>";
+  else elements.waveformState.textContent = playing ? "LIVE >>>" : "STANDBY >>>";
+}
+
+// Each episode's levels file (loudness numbers made once from the audio) and its sentence start times.
+// An episode without a levels file gets a still line. Nothing is made up in its place.
+function loadTrackData(track) {
+  state.loadAbort?.abort();
+  const abort = new AbortController();
+  state.loadAbort = abort;
+  state.levels = null;
+  state.wave?.setLevels(null);
+  state.wave?.setCues(null);
+  state.levelsState = typeof track.levels === "string" ? "loading" : "missing";
+  showWaveState();
+  if (typeof track.levels === "string") {
+    void loadLevels(track.levels, abort.signal).then((levels) => {
+      if (abort.signal.aborted) return;
+      state.levels = levels;
+      state.levelsState = levels ? "ready" : "missing";
+      state.wave?.setLevels(levels);
+      showWaveState();
+    });
+  }
+  if (typeof track.cues === "string") {
+    void loadCues(track.cues, abort.signal).then((cues) => {
+      if (!abort.signal.aborted) state.wave?.setCues(cues);
+    });
+  }
+}
+
+// Waveform Analysis and the seek row's hour strip: both drawn by waveform.js from the levels file.
+function drawWaveform(seconds) {
+  state.wave?.draw(seconds, totalSeconds(), !elements.audio.paused);
+}
+
+// Frequency Scan: three groups, bass, mid and treble. Each group is that band's last 1.7 seconds, the
+// newest slice on its right, so the bars are real numbers from the levels file sliding left as they age.
+function drawFrequency(seconds) {
   const canvas = elements.frequencyCanvas;
   const { width, height, dpr } = fitCanvas(canvas);
   const ctx = canvas.getContext("2d");
-  const accent = cssColor("--track-accent", "#53bde6");
-  const highlight = cssColor("--track-highlight", "#e0f8ff");
+  const { accent, highlight } = state.colors;
+  const levels = state.levels;
+  const bands = levels?.bands && !elements.audio.paused ? [levels.bands.bass, levels.bands.mid, levels.bands.treble] : null;
+  // at rest the row of low bars is drawn once and left alone
+  const rest = bands ? "" : `${width}x${height}|${accent}${highlight}`;
+  if (rest && rest === state.frequencyRest) return;
+  state.frequencyRest = rest;
   ctx.clearRect(0, 0, width, height);
-  let data;
-  if (state.analyser && state.frequencyData && !elements.audio.paused) {
-    state.analyser.getByteFrequencyData(state.frequencyData);
-    data = state.frequencyData;
-  } else if (!elements.audio.paused) {
-    const t = elements.audio.currentTime || 0;
-    data = new Uint8Array(180);
-    for (let i = 0; i < 180; i += 1) {
-      const falloff = Math.max(0.15, 1 - i / 190);
-      const wave = 0.45 + 0.55 * Math.abs(Math.sin(t * (4.5 + i * 0.09) + i * 0.3));
-      data[i] = Math.round(falloff * wave * 185);
-    }
-  } else {
-    data = new Uint8Array(128);
-  }
-  const bars = 52;
+  const per = 17;
   const gap = 3 * dpr;
-  const barWidth = Math.max(1, (width - gap * (bars - 1)) / bars);
-  for (let i = 0; i < bars; i += 1) {
-    const sourceIndex = Math.floor((i / bars) ** 1.7 * Math.min(data.length - 1, 180));
-    const value = data[sourceIndex] / 255;
-    const barHeight = Math.max(2 * dpr, value * height * .82);
-    const x = i * (barWidth + gap);
-    const gradient = ctx.createLinearGradient(0, height, 0, height - barHeight);
-    gradient.addColorStop(0, accent);
-    gradient.addColorStop(1, i > bars * .72 ? "#ffc51b" : highlight);
-    ctx.fillStyle = gradient;
-    ctx.fillRect(x, height - barHeight, barWidth, barHeight);
+  const groupGap = 11 * dpr;
+  const barWidth = Math.max(1, (width - gap * (per - 1) * 3 - groupGap * 2) / (per * 3));
+  let x = 0;
+  for (let group = 0; group < 3; group += 1) {
+    for (let k = 0; k < per; k += 1) {
+      const age = per - 1 - k;
+      const value = bands ? valueAt(levels, bands[group], seconds - age * levels.step) : 0;
+      const barHeight = Math.max(2 * dpr, Math.pow(value, .85) * height * .86);
+      const gradient = ctx.createLinearGradient(0, height, 0, height - barHeight);
+      gradient.addColorStop(0, accent);
+      gradient.addColorStop(1, group === 2 ? "#ffc51b" : highlight);
+      ctx.globalAlpha = bands ? .3 + .7 * (k / (per - 1)) ** 1.4 : .45;
+      ctx.fillStyle = gradient;
+      ctx.fillRect(x, height - barHeight, barWidth, barHeight);
+      x += barWidth + (k === per - 1 ? groupGap : gap);
+    }
   }
+  ctx.globalAlpha = 1;
 }
 
-function updateSignal() {
+// Signal Status: the loudness of the slice being played. It also drives the glow on play and the disc.
+function updateSignal(seconds) {
   let target = 0;
-  if (state.analyser && state.waveformData && !elements.audio.paused) {
-    let energy = 0;
-    for (const value of state.waveformData) {
-      const normalized = (value - 128) / 128;
-      energy += normalized * normalized;
-    }
-    target = Math.min(1, Math.sqrt(energy / state.waveformData.length) * 3.6);
-  } else if (!elements.audio.paused) {
-    const t = elements.audio.currentTime || 0;
-    target = Math.min(1, 0.32 + 0.38 * Math.abs(Math.sin(t * 3.1)) + 0.18 * Math.abs(Math.sin(t * 7.7)));
+  if (state.levels && !elements.audio.paused) {
+    target = Math.min(1, valueAt(state.levels, state.levels.level, seconds) * 1.08);
   }
   const speed = target > state.signalLevel ? .24 : .08;
   state.signalLevel += (target - state.signalLevel) * speed;
@@ -393,9 +395,10 @@ function updateSignal() {
 }
 
 function render() {
-  drawWaveform();
-  drawFrequency();
-  updateSignal();
+  const seconds = state.clock ? state.clock() : elements.audio.currentTime || 0;
+  drawWaveform(seconds);
+  drawFrequency(seconds);
+  updateSignal(seconds);
   state.raf = requestAnimationFrame(render);
 }
 
@@ -441,14 +444,14 @@ function bindEvents() {
   elements.audio.addEventListener("play", () => {
     document.body.dataset.playing = "true";
     elements.playButton.setAttribute("aria-label", "Pause current track");
-    elements.waveformState.textContent = "LIVE >>>";
+    showWaveState();
     setStatus("Signal acquired");
   });
   elements.audio.addEventListener("pause", () => {
     document.body.dataset.playing = "false";
     const track = state.catalog.tracks[state.currentIndex];
     elements.playButton.setAttribute("aria-label", `Play ${track.title}`);
-    elements.waveformState.textContent = "STANDBY >>>";
+    showWaveState();
     if (elements.audio.currentTime > 0 && elements.audio.currentTime < elements.audio.duration) setStatus("Transmission paused");
   });
   elements.audio.addEventListener("playing", () => setStatus("Signal acquired"));
@@ -486,6 +489,15 @@ async function initialize() {
     buildTrackPicker();
     bindEvents();
     bindMediaSession();
+    state.clock = makeClock(elements.audio);
+    state.wave = createWaveform({
+      audio: elements.audio,
+      scope: elements.waveformCanvas,
+      hour: elements.hourCanvas,
+      lane: elements.seekLane,
+      seek: elements.seek,
+      reducedMotion: state.reducedMotion
+    });
     elements.audio.volume = Number(elements.volume.value);
 
     const requested = new URL(window.location.href).searchParams.get("track");

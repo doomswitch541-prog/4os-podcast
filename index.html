@@ -30,7 +30,8 @@
   <link rel="stylesheet" href="vendor/augmented-ui/augmented-ui.min.css?v=2.0.0">
   <link rel="stylesheet" href="drawer.css?v=20261223-1">
   <link rel="stylesheet" href="sentence-tape.css?v=20261223-1">
-  <script type="module" src="night-transmission.js?v=20261223-1"></script>
+  <link rel="stylesheet" href="waveform.css?v=20261223-2">
+  <script type="module" src="night-transmission.js?v=20261223-2"></script>
   <script type="module" src="sentence-tape.js?v=20261223-1"></script>
   <script type="module" src="drawer.js?v=20261223-1"></script>
 </head>
@@ -72,7 +73,7 @@
         <div class="instrument-stack">
           <article class="instrument-panel waveform-panel">
             <header><span>WAVEFORM ANALYSIS</span><span id="waveform-state">STANDBY &gt;&gt;&gt;</span></header>
-            <canvas id="waveform-canvas" aria-label="Live audio waveform"></canvas>
+            <canvas id="waveform-canvas" role="img" aria-label="Waveform of the audio around the play head"></canvas>
           </article>
 
           <article class="instrument-panel frequency-panel">
@@ -116,7 +117,7 @@
           <button id="next-button" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 5v14M6 6.5l9 5.5-9 5.5z"/></svg></button>
         </div>
         <label class="track-picker"><span class="track-picker-head"><span>TRACK</span><strong id="player-track-number">01 / 04</strong></span><select id="track-select" aria-label="Choose track"></select></label>
-        <label class="transmission-seek"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Track position"><span id="duration">1:32</span></label>
+        <label class="transmission-seek"><span id="elapsed">0:00</span><span class="seek-lane" id="seek-lane"><canvas id="hour-canvas" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Track position"></span><span id="duration">1:32</span></label>
         <label class="transmission-volume"><span>VOL</span><input id="volume" type="range" min="0" max="1" value="0.82" step="0.01" aria-label="Volume"><output id="volume-value">82</output></label>
       </section>
     </section>

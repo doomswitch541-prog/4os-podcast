@@ -1,0 +1,40 @@
+/* waveform.css · 2026-12-23 (Claude Fable)
+   The seek row's hour strip (waveform.js draws it from the episode's levels file). While an episode has a
+   levels file the strip stands in the slider's place and takes presses and slides; the slider itself stays
+   in the page, unseen, for the keyboard and for screen readers. With no levels file none of this applies and
+   the row is the plain slider it always was. */
+.seek-lane {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.seek-lane canvas { display: none; }
+
+.seek-lane[data-levels="true"] {
+  height: 52px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.seek-lane[data-levels="true"] canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.seek-lane[data-levels="true"] input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.seek-lane[data-levels="true"]:has(input:focus-visible) {
+  outline: 2px solid var(--track-highlight);
+  outline-offset: 4px;
+}
