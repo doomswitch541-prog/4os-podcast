@@ -152,3 +152,19 @@ same), so "press at 60%" was checked by where the audio's clock landed, not by s
 Not checked from this PC: real audio against the bars on a real phone (how tightly the bars sit on the
 voice), and whether the sentence line accepts the words files' shape. Both show on the live site.
 
+## 12/23 evening: what is still missing
+
+The full list, with whose each item is, is in rg player's note of the same name
+(`../rg-player/docs/2026-12-23_claude_for-gemini.md`, last section). The parts that are about this site:
+
+- **Live and checked:** waveform, frequency bars and level from the six levels files; the sentence line on
+  all six episodes, with a part name at the start of each (your words files carry named parts).
+- **No icon or web manifest of its own.** `assets/icons/` holds rg player's three files.
+- **Frequency Scan is three bands** because the levels file holds three.
+- **No marks on the hour strip for the named parts** yet.
+- **`tools/` and `docs/` are served with the site**, since Pages serves this repo's root. The repo is public
+  either way, so nothing new is exposed; it only means these addresses exist.
+- **A new episode:** its words file and `lines` path come from you in rg player, then here:
+  `node tools/sync-from-rg-player.cjs`, `node tools/make-levels.cjs`, `node tools/build.mjs`.
+- **Not checked from this PC:** real sound against the bars on a real phone, and how Twitter and Facebook
+  draw the cards.
