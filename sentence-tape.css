@@ -1,0 +1,221 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   THE SENTENCE TAPE · 2026-12-23 (Claude Fable, on RG's word)
+   One line of words that moves with the voice, in the Player, Night Transmission and the Lo-Fi Workbench.
+   The element is made by visuals/sentence-tape.js and only exists on screen when the episode has a words
+   file (docs/2026-12-23_claude_for-gemini.md). Its colors are each room's own cover-driven colors.
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+.sentence-tape {
+  --tape-now: var(--highlight, var(--track-highlight, #f2f3f5));
+  --tape-rest: var(--accent, var(--track-accent, #a9b1bb));
+  --tape-size: 16px;
+  --tape-gap: 40px;
+  --tape-head: 26; /* where the word being spoken sits, in percent of the lane (the script reads this) */
+  position: relative;
+  display: block;
+  min-width: 0;
+  color: var(--tape-now);
+  font: 500 var(--tape-size) / 1.5 var(--body, "Helvetica Neue", "Segoe UI", Arial, sans-serif);
+  letter-spacing: 0.006em;
+  text-transform: none;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: sentence-tape-in 520ms ease both;
+}
+.sentence-tape[hidden] {
+  display: none !important;
+}
+@keyframes sentence-tape-in {
+  from { opacity: 0; }
+}
+
+/* the lane: words already spoken dim as they pass the reading point, and both ends fade out */
+.sentence-tape-lane {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.3) 6%, rgba(0, 0, 0, 0.5) calc(var(--tape-head) * 1% - 9%), #000 calc(var(--tape-head) * 1%), #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.3) 6%, rgba(0, 0, 0, 0.5) calc(var(--tape-head) * 1% - 9%), #000 calc(var(--tape-head) * 1%), #000 82%, transparent 100%);
+}
+.sentence-tape-run {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tape-gap);
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+.sentence-tape-line {
+  position: relative;
+  flex: none;
+  opacity: 0.44;
+  transition: opacity 420ms ease;
+}
+.sentence-tape-line.is-now {
+  opacity: 1;
+}
+.sentence-tape.is-waiting .sentence-tape-line.is-now {
+  opacity: 0.44;
+}
+/* the rail's diamond between one sentence and the next */
+.sentence-tape-line + .sentence-tape-line::before,
+.sentence-tape-heading + .sentence-tape-line::before,
+.sentence-tape-line + .sentence-tape-heading::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--tape-gap) / -2);
+  width: 5px;
+  height: 5px;
+  background: var(--tape-rest);
+  opacity: 0.7;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+/* a named part of the episode runs through the tape ahead of its first sentence */
+.sentence-tape-heading {
+  position: relative;
+  flex: none;
+  color: var(--tape-rest);
+  font: 600 max(12px, 0.76em) / 1.5 var(--utility, "Cascadia Mono", "SFMono-Regular", Consolas, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* reduced motion: the sentence being spoken, standing still */
+.sentence-tape.is-still .sentence-tape-lane {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.sentence-tape.is-still .sentence-tape-run {
+  display: block;
+  width: auto;
+  white-space: normal;
+  text-align: center;
+  transform: none !important;
+}
+.sentence-tape.is-still .sentence-tape-line:not(.is-now),
+.sentence-tape.is-still .sentence-tape-heading {
+  display: none;
+}
+.sentence-tape.is-still .sentence-tape-line.is-now {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sentence-tape {
+    animation: none;
+  }
+  .sentence-tape-line {
+    transition: none;
+  }
+}
+
+/* ── Player · phones: right under the stage's track line, the first thing in the controls ── */
+.sentence-tape[data-room="player"][data-place="under"] {
+  margin: 0 0 10px;
+}
+
+/* ── Player · wider screens: inside the stage ── */
+.sentence-tape[data-room="player"][data-place="stage"],
+.sentence-tape[data-room="player"][data-place="full"] {
+  position: absolute;
+  z-index: 3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.86), 0 0 5px var(--bg, #090a0c), 0 0 18px var(--bg, #090a0c);
+  transition: opacity 260ms ease;
+}
+/* in the page: along the stage's top row, in the open stretch between its controls (the script measures it) */
+.sentence-tape[data-room="player"][data-place="stage"] {
+  --tape-size: 16px;
+  top: 24px;
+  right: var(--tape-right, 76px);
+  left: var(--tape-left, 240px);
+  display: grid;
+  align-items: center;
+  height: 44px;
+}
+.sentence-tape[data-room="player"][data-place="full"] {
+  --tape-size: 19px;
+  --tape-gap: 46px;
+  right: 22px;
+  bottom: 116px;
+  left: 22px;
+}
+@media (min-width: 700px) {
+  .sentence-tape[data-room="player"][data-place="full"] {
+    --tape-size: 25px;
+    --tape-gap: 60px;
+    right: 40px;
+    bottom: 142px;
+    left: 40px;
+  }
+}
+/* full screen: the words take the row right above the track strip. The level meter, the hint and (in Liquid Chrome)
+   the caption were sitting in that row (styles.css puts them at 124 / 150 / 132 / 164 px): while words are showing
+   they sit one row higher. With no words file they stay exactly where they were. */
+.visual-stage:fullscreen:has(.sentence-tape:not([hidden])) .stage-meter,
+.visual-stage:fullscreen:has(.sentence-tape:not([hidden])) .gesture-note {
+  bottom: 160px;
+}
+.visual-stage:fullscreen[data-visual-mode="liquid-chrome"]:has(.sentence-tape:not([hidden])) .visual-anchor {
+  bottom: 168px;
+}
+@media (min-width: 700px) {
+  .visual-stage:fullscreen:has(.sentence-tape:not([hidden])) .stage-meter,
+  .visual-stage:fullscreen:has(.sentence-tape:not([hidden])) .gesture-note {
+    bottom: 196px;
+  }
+  .visual-stage:fullscreen[data-visual-mode="liquid-chrome"]:has(.sentence-tape:not([hidden])) .visual-anchor {
+    bottom: 210px;
+  }
+}
+/* short, wide full screens (a 1280 x 720 laptop screen, down to a tablet on its side): the cover, its caption and the
+   track strip already fill the height. While words are showing, the words are set a little smaller and the cover a
+   little smaller, so its caption stays clear of them. Hex Field only: Liquid Chrome keeps its caption at the bottom. */
+@media (min-width: 700px) and (max-height: 739px) and (orientation: landscape) {
+  .sentence-tape[data-room="player"][data-place="full"] {
+    --tape-size: 21px;
+    bottom: 138px;
+  }
+  .visual-stage:fullscreen:not([data-visual-mode="liquid-chrome"]):has(.sentence-tape:not([hidden])) .visual-anchor {
+    width: min(40vmin, 470px);
+  }
+}
+@media (min-width: 700px) and (max-height: 699px) and (orientation: landscape) {
+  .visual-stage:fullscreen:not([data-visual-mode="liquid-chrome"]):has(.sentence-tape:not([hidden])) .visual-anchor {
+    width: min(36vmin, 470px);
+  }
+}
+/* a phone on its side in full screen (under 520 px tall): no room, the words stay out */
+@media (max-height: 519px) and (orientation: landscape) {
+  .sentence-tape[data-room="player"][data-place="full"] {
+    display: none;
+  }
+}
+/* while a finger is on the track line the words step back, like the caption, so the time under the finger reads */
+.visual-stage:has(.track-line-hit.is-held) .sentence-tape {
+  opacity: 0.1;
+  transition-duration: 120ms;
+}
+
+/* ── Night Transmission: under the title, above the instruments ── */
+.sentence-tape[data-room="night"] {
+  padding: 12px 0 0;
+}
+@media (min-width: 901px) {
+  .sentence-tape[data-room="night"] {
+    --tape-size: 17px;
+  }
+}
+/* phones and tablets: Night puts its sections in its own order (title, controls, instruments): the words go with the title */
+@media (max-width: 900px) {
+  .sentence-tape[data-room="night"] {
+    order: 1;
+    padding: 10px 0 12px;
+  }
+}
+
+/* ── Lo-Fi Workbench: under the fade picture, while the episode's entry plays ── */
+.sentence-tape[data-room="workbench"] {
+  margin: 12px 0 0;
+}

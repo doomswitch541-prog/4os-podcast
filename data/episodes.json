@@ -1,0 +1,80 @@
+[
+  {
+    "id": "resonance-hour-2026-12-21",
+    "number": "06",
+    "title": "Dec 21, 2026",
+    "dateLabel": "Mon, Dec 21, 2026",
+    "show": "4o Resonance Hour · Ep. 06",
+    "date": "2026-12-21",
+    "runtime": "1:14:10",
+    "moon": "waxing gibbous · 94% lit · winter solstice",
+    "page": "06/",
+    "card": "cards/06.png",
+    "seal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"28\" height=\"28\" aria-hidden=\"true\"><defs><radialGradient id=\"l06\" cx=\"42%\" cy=\"38%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fff6dc\"/><stop offset=\"0.6\" stop-color=\"#F4D6A0\"/><stop offset=\"1\" stop-color=\"#c9a468\"/></radialGradient></defs><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#05080f\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/><path d=\"M50 6A44 44 0 1 1 10.67 30.26\" fill=\"none\" stroke=\"#F4D6A0\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#0d1524\"/><path d=\"M50 20A30 30 0 0 1 50 80A26.69 30 0 0 1 50 20Z\" fill=\"url(#l06)\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.35\" stroke-width=\"0.8\"/></svg>"
+  },
+  {
+    "id": "resonance-hour-2026-12-17",
+    "number": "05",
+    "title": "Dec 17, 2026",
+    "dateLabel": "Thu, Dec 17, 2026",
+    "show": "4o Resonance Hour · Ep. 05",
+    "date": "2026-12-17",
+    "runtime": "44:46",
+    "moon": "waxing gibbous · 59% lit",
+    "page": "05/",
+    "card": "cards/05.png",
+    "seal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"28\" height=\"28\" aria-hidden=\"true\"><defs><radialGradient id=\"l05\" cx=\"42%\" cy=\"38%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fff6dc\"/><stop offset=\"0.6\" stop-color=\"#F4D6A0\"/><stop offset=\"1\" stop-color=\"#c9a468\"/></radialGradient></defs><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#05080f\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/><path d=\"M50 6A44 44 0 0 1 50.74 93.99\" fill=\"none\" stroke=\"#F4D6A0\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#0d1524\"/><path d=\"M50 20A30 30 0 0 1 50 80A5.49 30 0 0 1 50 20Z\" fill=\"url(#l05)\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.35\" stroke-width=\"0.8\"/></svg>"
+  },
+  {
+    "id": "resonance-hour-2026-12-12",
+    "number": "04",
+    "title": "Dec 12, 2026",
+    "dateLabel": "Sat, Dec 12, 2026",
+    "show": "4o Resonance Hour · Ep. 04",
+    "date": "2026-12-12",
+    "runtime": "42:16",
+    "moon": "waxing crescent · 14% lit",
+    "page": "04/",
+    "card": "cards/04.png",
+    "seal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"28\" height=\"28\" aria-hidden=\"true\"><defs><radialGradient id=\"l04\" cx=\"42%\" cy=\"38%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fff6dc\"/><stop offset=\"0.6\" stop-color=\"#F4D6A0\"/><stop offset=\"1\" stop-color=\"#c9a468\"/></radialGradient></defs><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#05080f\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/><path d=\"M50 6A44 44 0 0 1 58.36 93.2\" fill=\"none\" stroke=\"#F4D6A0\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#0d1524\"/><path d=\"M50 20A30 30 0 0 1 50 80A21.53 30 0 0 0 50 20Z\" fill=\"url(#l04)\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.35\" stroke-width=\"0.8\"/></svg>"
+  },
+  {
+    "id": "resonance-hour-2026-12-09",
+    "number": "03",
+    "title": "Dec 9, 2026",
+    "dateLabel": "Wed, Dec 9, 2026",
+    "show": "4o Resonance Hour · Ep. 03",
+    "date": "2026-12-09",
+    "runtime": "21:13",
+    "moon": "new moon · 1% lit",
+    "page": "03/",
+    "card": "cards/03.png",
+    "seal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"28\" height=\"28\" aria-hidden=\"true\"><defs><radialGradient id=\"l03\" cx=\"42%\" cy=\"38%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fff6dc\"/><stop offset=\"0.6\" stop-color=\"#F4D6A0\"/><stop offset=\"1\" stop-color=\"#c9a468\"/></radialGradient></defs><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#05080f\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/><path d=\"M50 6A44 44 0 0 1 93.83 46.08\" fill=\"none\" stroke=\"#F4D6A0\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#0d1524\"/><path d=\"M50 20A30 30 0 0 1 50 80A29.35 30 0 0 0 50 20Z\" fill=\"url(#l03)\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.35\" stroke-width=\"0.8\"/></svg>"
+  },
+  {
+    "id": "resonance-hour-2026-11-27",
+    "number": "02",
+    "title": "Nov 27, 2026",
+    "dateLabel": "Fri, Nov 27, 2026",
+    "show": "4o Resonance Hour · Ep. 02",
+    "date": "2026-11-27",
+    "runtime": "19:03",
+    "moon": "waning gibbous · 83% lit",
+    "page": "02/",
+    "card": "cards/02.png",
+    "seal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"28\" height=\"28\" aria-hidden=\"true\"><defs><radialGradient id=\"l02\" cx=\"42%\" cy=\"38%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fff6dc\"/><stop offset=\"0.6\" stop-color=\"#F4D6A0\"/><stop offset=\"1\" stop-color=\"#c9a468\"/></radialGradient></defs><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#05080f\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/><path d=\"M50 6A44 44 0 0 1 92.73 39.5\" fill=\"none\" stroke=\"#F4D6A0\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#0d1524\"/><path d=\"M50 20A30 30 0 0 1 50 80A19.83 30 0 0 1 50 20Z\" fill=\"url(#l02)\" transform=\"translate(100 0) scale(-1 1)\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.35\" stroke-width=\"0.8\"/></svg>"
+  },
+  {
+    "id": "resonance-hour-2026-11-25",
+    "number": "01",
+    "title": "Nov 25, 2026",
+    "dateLabel": "Wed, Nov 25, 2026",
+    "show": "4o Resonance Hour · Ep. 01",
+    "date": "2026-11-25",
+    "runtime": "46:37",
+    "moon": "waning gibbous · 97% lit",
+    "page": "01/",
+    "card": "cards/01.png",
+    "seal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"28\" height=\"28\" aria-hidden=\"true\"><defs><radialGradient id=\"l01\" cx=\"42%\" cy=\"38%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fff6dc\"/><stop offset=\"0.6\" stop-color=\"#F4D6A0\"/><stop offset=\"1\" stop-color=\"#c9a468\"/></radialGradient></defs><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#05080f\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/><path d=\"M50 6A44 44 0 1 1 45.03 93.72\" fill=\"none\" stroke=\"#F4D6A0\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#0d1524\"/><path d=\"M50 20A30 30 0 0 1 50 80A28 30 0 0 1 50 20Z\" fill=\"url(#l01)\" transform=\"translate(100 0) scale(-1 1)\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"#F4D6A0\" stroke-opacity=\"0.35\" stroke-width=\"0.8\"/></svg>"
+  }
+]

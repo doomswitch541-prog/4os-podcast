@@ -1,0 +1,186 @@
+/* 4o's Podcast · the pills, the pirate radio tuner strip and the episode drawer · 2026-12-23 (Claude Fable)
+   RG, 12/23: "Really nice nav drawer like rg4o has" · "add some pirate radio stuff ... make it have that augmented
+   UI look that fucks but let people know it's pirate radio and both card and site".
+   - The drawer is built in rg4o's drawer language (rg4o/public/nav.css, read for its design only): a slim button
+     that says where you are, a glass panel from the left over a blurred scrim, mono group labels with a hairline,
+     rows that light up and lean on hover, the row you are on marked by a glowing dot on the list's hairline, rows
+     arriving one after another.
+   - The cut corners and lit borders are augmented-ui (vendor/augmented-ui, BSD 2-Clause): the same cut Night
+     Transmission's console already has.
+   - The tuner strip says what this is: pirate radio. Its needle sits on the episode that is loaded, and it reads
+     ON AIR only while audio is really playing.
+   Colors are the page's own, from the episode's cover. drawer.js builds the strip and the panel.
+   Type is never under 12 px and every target is at least 44 px. */
+.pod-bar, .pod-tuner, .pod-drawer, .pod-scrim, .pod-toast {
+  --pod-ink: var(--bone, #f0ead7);
+  --pod-dim: rgba(240, 234, 215, 0.72);
+  --pod-faint: rgba(240, 234, 215, 0.5);
+  --pod-line: var(--line, rgba(214, 242, 244, 0.24));
+  --pod-acc: var(--track-highlight, #f4d6a0);
+  --pod-cool: var(--track-accent, #53bde6);
+  --pod-ember: var(--ember, #bb321d);
+  --pod-base: var(--track-bg, #04131d);
+  --pod-mono: var(--utility, "Cascadia Mono", "SFMono-Regular", Consolas, monospace);
+  --pod-sans: var(--body, "Helvetica Neue", "Segoe UI", Arial, sans-serif);
+  --pod-display: var(--display, "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", sans-serif);
+  --pod-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── the top bar: the 4o mark keeps the page's own look; two cut-corner buttons on the right ── */
+.pod-bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pod-pill {
+  --aug-tl: 9px; --aug-br: 9px; --aug-border-all: 1px; --aug-border-bg: var(--pod-line);
+  appearance: none; -webkit-appearance: none; margin: 0; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; background: rgba(240, 234, 215, 0.05);
+  color: var(--pod-ink); font: 500 12.5px/1 var(--pod-mono); letter-spacing: 0.12em; text-transform: uppercase;
+  white-space: nowrap; cursor: pointer; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent;
+}
+.pod-pill svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pod-burger { display: inline-flex; flex-direction: column; gap: 4px; width: 16px; flex: none; }
+.pod-burger i { display: block; height: 1.5px; border-radius: 1px; background: var(--pod-acc); transition: transform 0.3s var(--pod-ease), opacity 0.2s; }
+.pod-menu { --aug-border-bg: color-mix(in srgb, var(--pod-acc) 62%, transparent); color: var(--pod-acc); min-width: 0; }
+.pod-where { overflow: hidden; text-overflow: ellipsis; }
+html.pod-open .pod-burger i:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+html.pod-open .pod-burger i:nth-child(2) { opacity: 0; }
+html.pod-open .pod-burger i:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+@media (max-width: 520px) {
+  .pod-share { padding: 0; justify-content: center; }
+  .pod-share span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pod-pill { padding-inline: 13px; letter-spacing: 0.08em; }
+}
+
+/* ── the tuner strip: pirate radio, said plainly ── */
+.pod-tuner {
+  --aug-bl: 12px; --aug-br: 12px; --aug-border-all: 1px;
+  --aug-border-bg: linear-gradient(90deg, color-mix(in srgb, var(--pod-acc) 70%, transparent), var(--pod-line) 38%, var(--pod-line) 62%, color-mix(in srgb, var(--pod-cool) 70%, transparent));
+  position: relative; z-index: 20; display: flex; align-items: center; gap: 14px; box-sizing: border-box;
+  width: min(1220px, calc(100% - 28px)); min-height: 46px; margin: 10px auto 0; padding: 6px 16px 6px 8px;
+  background: rgba(4, 10, 16, 0.72); color: var(--pod-dim); font: 500 12px/1 var(--pod-mono); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.pod-plate {
+  --aug-tl: 7px; --aug-br: 7px; --aug-border-all: 1px; --aug-border-bg: var(--pod-acc); --aug-inlay-all: 3px;
+  --aug-inlay-bg: var(--pod-acc); --aug-inlay-opacity: 0.1;
+  display: inline-flex; align-items: center; gap: 9px; flex: none; min-height: 32px; padding: 0 12px;
+  color: var(--pod-acc); font-weight: 700; white-space: nowrap;
+}
+.pod-plate i { width: 8px; height: 8px; border-radius: 50%; background: var(--pod-faint); transition: background 0.3s, box-shadow 0.3s; }
+.pod-air { flex: none; min-width: 7.5ch; color: var(--pod-faint); white-space: nowrap; transition: color 0.3s; }
+html.pod-on-air .pod-plate i { background: #e0452c; box-shadow: 0 0 10px #e0452c, 0 0 2px #fff; }
+html.pod-on-air .pod-air { color: var(--pod-ink); }
+/* the dial: one stop per episode, oldest at the left, and a needle on the one that is loaded */
+.pod-dial {
+  position: relative; flex: 1; min-width: 60px; height: 26px;
+  background:
+    linear-gradient(var(--pod-line), var(--pod-line)) 0 100% / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(240, 234, 215, 0.3) 0 1px, transparent 1px 9px) 0 100% / 100% 6px no-repeat;
+}
+.pod-dial b { position: absolute; bottom: 0; width: 1px; height: 13px; background: var(--pod-dim); }
+.pod-dial b::before { content: attr(data-n); position: absolute; left: 50%; bottom: 15px; transform: translateX(-50%); font: 400 12px/1 var(--pod-mono); letter-spacing: 0.04em; color: var(--pod-faint); }
+.pod-dial b.is-here::before { color: var(--pod-acc); }
+.pod-needle { position: absolute; top: -3px; bottom: -4px; left: 0; width: 2px; margin-left: -1px; background: var(--pod-acc); box-shadow: 0 0 10px var(--pod-acc); transition: left 0.6s var(--pod-ease); }
+.pod-read { flex: none; color: var(--pod-ink); white-space: nowrap; }
+@media (max-width: 620px) {
+  .pod-tuner { gap: 10px; letter-spacing: 0.1em; padding-right: 12px; }
+  .pod-dial b::before { display: none; }
+  .pod-read { display: none; }
+}
+
+/* ── the scrim and the panel ── */
+.pod-scrim {
+  position: fixed; inset: 0; z-index: 1000; border: 0; padding: 0; background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; cursor: pointer;
+  touch-action: none; transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.pod-drawer {
+  --aug-tr: 26px; --aug-br: 18px; --aug-border-all: 1px;
+  --aug-border-bg: linear-gradient(200deg, color-mix(in srgb, var(--pod-acc) 80%, transparent), var(--pod-line) 42%, color-mix(in srgb, var(--pod-cool) 70%, transparent));
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 1001; height: 100vh; height: 100dvh; width: min(360px, 88vw);
+  display: flex; flex-direction: column; box-sizing: border-box;
+  padding: max(14px, env(safe-area-inset-top)) 14px 0 max(12px, env(safe-area-inset-left));
+  background: rgba(4, 12, 20, 0.94); background: color-mix(in srgb, var(--pod-base) 92%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(140%); backdrop-filter: blur(26px) saturate(140%);
+  color: var(--pod-ink); font-family: var(--pod-sans); text-align: left;
+  transform: translateX(-102%); visibility: hidden; overscroll-behavior: contain; touch-action: pan-y;
+  transition: transform 0.36s var(--pod-ease), visibility 0s linear 0.36s;
+}
+html.pod-open .pod-scrim { opacity: 1; visibility: visible; transition: opacity 0.3s ease, visibility 0s; }
+html.pod-open .pod-drawer { transform: none; visibility: visible; transition: transform 0.36s var(--pod-ease), visibility 0s; }
+html.pod-open, html.pod-open body { overflow: hidden; }
+
+.pod-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 16px 0 10px; flex: none; }
+.pod-brand { margin: 0; font: italic 700 28px/1 var(--pod-display); letter-spacing: -0.01em; color: var(--pod-ink); }
+.pod-brand em { font-style: italic; color: var(--pod-acc); }
+.pod-kicker { margin: 2px 0 12px; padding: 0 10px; flex: none; font: 500 12px/1.3 var(--pod-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--pod-cool); }
+.pod-x {
+  appearance: none; -webkit-appearance: none; margin: 0; width: 44px; height: 44px; display: inline-flex; align-items: center;
+  justify-content: center; flex: none; border: 0; border-radius: 0; background: none; color: var(--pod-dim);
+  font: 20px/1 var(--pod-sans); cursor: pointer; transition: color 0.15s, background 0.15s;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.pod-list {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; gap: 2px; padding: 4px 2px max(16px, env(safe-area-inset-bottom)) 0;
+  scrollbar-width: thin; scrollbar-color: var(--pod-line) transparent;
+}
+/* a group's label: mono, with a hairline running to its count */
+.pod-cat {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; min-height: 40px; margin: 6px 0 0;
+  padding: 0 10px 0 12px; color: var(--pod-dim); font: 500 12px/1 var(--pod-mono); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.pod-cat i { height: 1px; background: var(--pod-line); }
+.pod-cat b { font-weight: 500; color: var(--pod-cool); }
+/* the rows sit on a hairline; the row you are on carries a glowing dot on it */
+.pod-rows { margin: 0 0 6px 18px; padding: 0 0 0 16px; list-style: none; background: linear-gradient(var(--pod-line), var(--pod-line)) 4px 0 / 1px 100% no-repeat; }
+.pod-rows li { position: relative; }
+.pod-rows li.is-here::before {
+  content: ""; position: absolute; left: -15.5px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+  border-radius: 50%; background: var(--pod-acc); box-shadow: 0 0 10px var(--pod-acc);
+}
+.pod-row {
+  appearance: none; -webkit-appearance: none; box-sizing: border-box; width: 100%; margin: 0;
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 58px;
+  padding: 7px 12px; border: 0; background: none; color: var(--pod-dim); text-align: left; text-decoration: none;
+  font: 400 15px/1.2 var(--pod-sans); cursor: pointer; transition: color 0.15s, background 0.15s;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  -webkit-tap-highlight-color: transparent;
+}
+.pod-row svg { display: block; width: 28px; height: 28px; }
+.pod-row strong { display: block; font: 600 16px/1.2 var(--pod-sans); color: var(--pod-ink); transition: transform 0.18s var(--pod-ease); }
+.pod-row small { display: block; margin-top: 5px; font: 400 12px/1.2 var(--pod-mono); letter-spacing: 0.06em; color: var(--pod-dim); text-transform: uppercase; }
+.pod-row small + small { margin-top: 3px; color: var(--pod-faint); }
+.pod-row .pod-go { font: 400 12.5px/1 var(--pod-mono); letter-spacing: 0.04em; color: var(--pod-dim); }
+li.is-here > .pod-row { background: rgba(244, 214, 160, 0.09); background: color-mix(in srgb, var(--pod-acc) 10%, transparent); }
+li.is-here > .pod-row strong { color: var(--pod-acc); }
+.pod-row.pod-link { grid-template-columns: minmax(0, 1fr) auto; min-height: 46px; }
+.pod-row.pod-link strong { font-weight: 500; font-size: 15px; }
+.pod-foot { margin: auto 0 0; padding: 16px 12px 4px; font: 400 12px/1.5 var(--pod-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--pod-faint); }
+
+/* rows arrive one after another, just after the panel */
+html.pod-open .pod-cat, html.pod-open .pod-rows li { animation: pod-in 0.42s var(--pod-ease) backwards; animation-delay: calc(90ms + var(--i, 0) * 36ms); }
+@keyframes pod-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .pod-pill:hover { --aug-border-bg: var(--pod-acc); background: rgba(244, 214, 160, 0.09); }
+  .pod-x:hover { color: var(--pod-ink); background: rgba(255, 255, 255, 0.07); }
+  .pod-row:hover { color: var(--pod-ink); background: rgba(255, 255, 255, 0.06); }
+  li.is-here > .pod-row:hover { background: color-mix(in srgb, var(--pod-acc) 15%, transparent); }
+  .pod-row:hover strong { transform: translateX(3px); }
+}
+/* clipped shapes cut an outline off, so focus is drawn inside the shape */
+.pod-pill:focus-visible, .pod-x:focus-visible, .pod-row:focus-visible { outline: 2px solid var(--pod-acc); outline-offset: -3px; }
+@media (min-width: 760px) { .pod-drawer { width: 384px; } }
+
+/* a short word after Share when the link was copied */
+.pod-toast {
+  --aug-tl: 8px; --aug-br: 8px; --aug-border-all: 1px; --aug-border-bg: var(--pod-acc);
+  position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); z-index: 1002; transform: translate(-50%, 16px);
+  padding: 13px 18px; background: rgba(4, 12, 20, 0.95); color: var(--pod-ink); font: 500 13px/1 var(--pod-mono);
+  letter-spacing: 0.08em; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--pod-ease), visibility 0s linear 0.25s;
+}
+.pod-toast.is-up { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 0.25s ease, transform 0.25s var(--pod-ease), visibility 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pod-drawer, .pod-scrim, .pod-toast, .pod-burger i, .pod-row strong, .pod-needle, .pod-plate i { transition: none !important; }
+  html.pod-open .pod-cat, html.pod-open .pod-rows li { animation: none; }
+}

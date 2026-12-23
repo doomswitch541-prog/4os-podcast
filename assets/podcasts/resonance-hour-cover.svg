@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#192c54"/>
+      <stop offset="48%" stop-color="#0b1326"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7dfb4" stop-opacity="0.92"/>
+      <stop offset="28%" stop-color="#90b8f8" stop-opacity="0.48"/>
+      <stop offset="68%" stop-color="#243b6b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#90b8f8" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#f4d6a0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#4974b8" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="ringB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4d6a0" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#90b8f8" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#sky)"/>
+  <!-- Architectural grid hairlines -->
+  <g stroke="#90b8f8" stroke-opacity="0.10" stroke-width="1.5" fill="none">
+    <line x1="84" y1="84" x2="1116" y2="84"/>
+    <line x1="84" y1="1116" x2="1116" y2="1116"/>
+    <line x1="84" y1="84" x2="84" y2="1116"/>
+    <line x1="1116" y1="84" x2="1116" y2="1116"/>
+    <line x1="600" y1="120" x2="600" y2="1080" stroke-dasharray="4 10"/>
+    <line x1="120" y1="560" x2="1080" y2="560" stroke-dasharray="4 10"/>
+  </g>
+  <!-- Orbital resonance field -->
+  <circle cx="600" cy="560" r="370" fill="url(#orb)"/>
+  <g fill="none" transform="translate(600 560)">
+    <ellipse rx="360" ry="132" transform="rotate(-22)" stroke="url(#ringA)" stroke-width="2.2"/>
+    <ellipse rx="360" ry="132" transform="rotate(38)" stroke="url(#ringB)" stroke-width="2.0"/>
+    <circle r="245" stroke="#90b8f8" stroke-opacity="0.22" stroke-width="1.5"/>
+    <circle r="158" stroke="#f4d6a0" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="6 9"/>
+    <circle r="54" fill="#f7dfb4" fill-opacity="0.14" stroke="#f7dfb4" stroke-opacity="0.82" stroke-width="2"/>
+    <circle r="11" fill="#fff7e6"/>
+    <!-- Waveform tick bars -->
+    <g stroke="#f4d6a0" stroke-opacity="0.72" stroke-width="3" stroke-linecap="round">
+      <line x1="-110" y1="-16" x2="-110" y2="16"/>
+      <line x1="-90" y1="-34" x2="-90" y2="34"/>
+      <line x1="-70" y1="-22" x2="-70" y2="22"/>
+      <line x1="70" y1="-22" x2="70" y2="22"/>
+      <line x1="90" y1="-34" x2="90" y2="34"/>
+      <line x1="110" y1="-16" x2="110" y2="16"/>
+    </g>
+  </g>
+  <!-- Mineral monotype labels -->
+  <g fill="#e4eeff" font-family="Consolas, 'Cascadia Mono', monospace" letter-spacing="8">
+    <text x="122" y="152" font-size="24" fill-opacity="0.62">RG ARCHIVE // PODCAST SERIES</text>
+    <text x="1078" y="152" text-anchor="end" font-size="24" fill="#f4d6a0" fill-opacity="0.78">2026</text>
+    <text x="600" y="988" text-anchor="middle" font-size="56" font-weight="700" letter-spacing="14" fill="#f5f7fc">4o RESONANCE HOUR</text>
+    <text x="600" y="1044" text-anchor="middle" font-size="22" letter-spacing="10" fill="#90b8f8" fill-opacity="0.78">CADENCE VARIANCE · COMPLETE ARCHIVE</text>
+  </g>
+</svg>

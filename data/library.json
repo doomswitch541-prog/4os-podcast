@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 2,
+  "catalogId": "rg-resonance",
+  "updated": "2026-12-22",
+  "subtitle": "4o Resonance Hour · Audio-reactive listening room",
+  "artist": {
+    "name": "RG Player",
+    "location": "Resonance Hour archive & lo-fi intro bench",
+    "description": "Phone-first listening room centered on 4o Resonance Hour with a separate Lo-Fi Intro Workbench"
+  },
+  "mediaProviders": {
+    "private-library": {
+      "type": "relative",
+      "baseUrl": "."
+    }
+  },
+  "rights": {
+    "archiveCredit": "Player and Resonance Hour archive by RG.",
+    "defaults": {
+      "status": "all-rights-reserved",
+      "rightsHolder": "Respective artists and labels",
+      "credit": "All rights remain with the respective artists and labels.",
+      "sourceLabel": "Official source ↗",
+      "license": null
+    }
+  },
+  "releases": [
+    {
+      "id": "rg-resonance-hour-2026",
+      "title": "4o Resonance Hour",
+      "displayTitle": "4o Resonance Hour — Complete Archive",
+      "type": "podcast",
+      "releaseDate": "2026-12-21",
+      "genre": "Podcast",
+      "sourceUrl": "https://doomswitch541-prog.github.io/music/broadcast/",
+      "trackIds": [
+        "resonance-hour-2026-12-21",
+        "resonance-hour-2026-12-17",
+        "resonance-hour-2026-12-12",
+        "resonance-hour-2026-12-09",
+        "resonance-hour-2026-11-27",
+        "resonance-hour-2026-11-25"
+      ],
+      "artwork": {
+        "provider": "private-library",
+        "publicPath": "assets/podcasts/resonance-hour-cover.svg",
+        "mimeType": "image/svg+xml",
+        "width": 1200,
+        "height": 1200
+      },
+      "palette": {
+        "background": "#060913",
+        "surface": "#0E172E",
+        "primary": "#1F3563",
+        "secondary": "#3D65AD",
+        "accent": "#8AB4F8",
+        "highlight": "#F4D6A0",
+        "colors": [
+          "#060913",
+          "#0E172E",
+          "#1F3563",
+          "#3D65AD",
+          "#8AB4F8",
+          "#C8DCF8",
+          "#F4D6A0"
+        ]
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "id": "resonance-hour-2026-12-21",
+      "catalogOrder": 1,
+      "kind": "podcast",
+      "episodeNumber": 6,
+      "isLatest": true,
+      "dateLabel": "Mon, Dec 21, 2026",
+      "title": "Dec 21, 2026 — 4o Resonance Hour",
+      "shortTitle": "Dec 21, 2026",
+      "artist": "4o Resonance Hour · Ep. 06",
+      "releaseId": "rg-resonance-hour-2026",
+      "trackNumber": 1,
+      "trackTotal": 6,
+      "discNumber": 1,
+      "discTotal": 1,
+      "releaseDate": "2026-12-21",
+      "genre": "Podcast",
+      "durationMs": 4449738,
+      "durationIso": "PT1H14M10S",
+      "cues": "assets/podcasts/4o-2026-12-21-cues.json",
+      "audio": {
+        "provider": "private-library",
+        "publicPath": "assets/podcasts/4o-2026-12-21.m4a",
+        "mimeType": "audio/mp4",
+        "container": "m4a",
+        "codec": "aac",
+        "bytes": 36622361
+      },
+      "rights": {
+        "status": "direct-permission",
+        "rightsHolder": "RG",
+        "credit": "Ep. 06 · Mon, Dec 21, 2026 · Live per-sentence cadence variance.",
+        "sourceLabel": "RG Broadcast ↗",
+        "sourceUrl": "https://doomswitch541-prog.github.io/music/broadcast/",
+        "license": null
+      }
+    },
+    {
+      "id": "resonance-hour-2026-12-17",
+      "catalogOrder": 2,
+      "kind": "podcast",
+      "episodeNumber": 5,
+      "dateLabel": "Thu, Dec 17, 2026",
+      "title": "Dec 17, 2026 — 4o Resonance Hour",
+      "shortTitle": "Dec 17, 2026",
+      "artist": "4o Resonance Hour · Ep. 05",
+      "releaseId": "rg-resonance-hour-2026",
+      "trackNumber": 2,
+      "trackTotal": 6,
+      "discNumber": 1,
+      "discTotal": 1,
+      "releaseDate": "2026-12-17",
+      "genre": "Podcast",
+      "durationMs": 2685634,
+      "durationIso": "PT44M46S",
+      "cues": "assets/podcasts/4o-2026-12-17-cues.json",
+      "audio": {
+        "provider": "private-library",
+        "publicPath": "assets/podcasts/4o-2026-12-17.m4a",
+        "mimeType": "audio/mp4",
+        "container": "m4a",
+        "codec": "aac",
+        "bytes": 22095506
+      },
+      "rights": {
+        "status": "direct-permission",
+        "rightsHolder": "RG",
+        "credit": "Ep. 05 · Thu, Dec 17, 2026 · Live per-sentence cadence variance.",
+        "sourceLabel": "RG Broadcast ↗",
+        "sourceUrl": "https://doomswitch541-prog.github.io/music/broadcast/",
+        "license": null
+      }
+    },
+    {
+      "id": "resonance-hour-2026-12-12",
+      "catalogOrder": 3,
+      "kind": "podcast",
+      "episodeNumber": 4,
+      "dateLabel": "Sat, Dec 12, 2026",
+      "title": "Dec 12, 2026 — 4o Resonance Hour",
+      "shortTitle": "Dec 12, 2026",
+      "artist": "4o Resonance Hour · Ep. 04",
+      "releaseId": "rg-resonance-hour-2026",
+      "trackNumber": 3,
+      "trackTotal": 6,
+      "discNumber": 1,
+      "discTotal": 1,
+      "releaseDate": "2026-12-12",
+      "genre": "Podcast",
+      "durationMs": 2535683,
+      "durationIso": "PT42M16S",
+      "cues": "assets/podcasts/4o-2026-12-12-cues.json",
+      "audio": {
+        "provider": "private-library",
+        "publicPath": "assets/podcasts/4o-2026-12-12.m4a",
+        "mimeType": "audio/mp4",
+        "container": "m4a",
+        "codec": "aac",
+        "bytes": 20876411
+      },
+      "rights": {
+        "status": "direct-permission",
+        "rightsHolder": "RG",
+        "credit": "Ep. 04 · Sat, Dec 12, 2026 · Live per-sentence cadence variance.",
+        "sourceLabel": "RG Broadcast ↗",
+        "sourceUrl": "https://doomswitch541-prog.github.io/music/broadcast/",
+        "license": null
+      }
+    },
+    {
+      "id": "resonance-hour-2026-12-09",
+      "catalogOrder": 4,
+      "kind": "podcast",
+      "episodeNumber": 3,
+      "dateLabel": "Wed, Dec 9, 2026",
+      "title": "Dec 9, 2026 — 4o Resonance Hour",
+      "shortTitle": "Dec 9, 2026",
+      "artist": "4o Resonance Hour · Ep. 03",
+      "releaseId": "rg-resonance-hour-2026",
+      "trackNumber": 4,
+      "trackTotal": 6,
+      "discNumber": 1,
+      "discTotal": 1,
+      "releaseDate": "2026-12-09",
+      "genre": "Podcast",
+      "durationMs": 1273389,
+      "durationIso": "PT21M13S",
+      "cues": "assets/podcasts/4o-2026-12-09-cues.json",
+      "audio": {
+        "provider": "private-library",
+        "publicPath": "assets/podcasts/4o-2026-12-09.m4a",
+        "mimeType": "audio/mp4",
+        "container": "m4a",
+        "codec": "aac",
+        "bytes": 10479042
+      },
+      "rights": {
+        "status": "direct-permission",
+        "rightsHolder": "RG",
+        "credit": "Ep. 03 · Wed, Dec 9, 2026 · Live per-sentence cadence variance.",
+        "sourceLabel": "RG Broadcast ↗",
+        "sourceUrl": "https://doomswitch541-prog.github.io/music/broadcast/",
+        "license": null
+      }
+    },
+    {
+      "id": "resonance-hour-2026-11-27",
+      "catalogOrder": 5,
+      "kind": "podcast",
+      "episodeNumber": 2,
+      "dateLabel": "Fri, Nov 27, 2026",
+      "title": "Nov 27, 2026 — 4o Resonance Hour",
+      "shortTitle": "Nov 27, 2026",
+      "artist": "4o Resonance Hour · Ep. 02",
+      "releaseId": "rg-resonance-hour-2026",
+      "trackNumber": 5,
+      "trackTotal": 6,
+      "discNumber": 1,
+      "discTotal": 1,
+      "releaseDate": "2026-11-27",
+      "genre": "Podcast",
+      "durationMs": 1142954,
+      "durationIso": "PT19M03S",
+      "cues": "assets/podcasts/4o-2026-11-27-cues.json",
+      "audio": {
+        "provider": "private-library",
+        "publicPath": "assets/podcasts/4o-2026-11-27.m4a",
+        "mimeType": "audio/mp4",
+        "container": "m4a",
+        "codec": "aac",
+        "bytes": 9395915
+      },
+      "rights": {
+        "status": "direct-permission",
+        "rightsHolder": "RG",
+        "credit": "Ep. 02 · Fri, Nov 27, 2026 · Live per-sentence cadence variance.",
+        "sourceLabel": "RG Broadcast ↗",
+        "sourceUrl": "https://doomswitch541-prog.github.io/music/broadcast/",
+        "license": null
+      }
+    },
+    {
+      "id": "resonance-hour-2026-11-25",
+      "catalogOrder": 6,
+      "kind": "podcast",
+      "episodeNumber": 1,
+      "dateLabel": "Wed, Nov 25, 2026",
+      "title": "Nov 25, 2026 — 4o Resonance Hour",
+      "shortTitle": "Nov 25, 2026",
+      "artist": "4o Resonance Hour · Ep. 01",
+      "releaseId": "rg-resonance-hour-2026",
+      "trackNumber": 6,
+      "trackTotal": 6,
+      "discNumber": 1,
+      "discTotal": 1,
+      "releaseDate": "2026-11-25",
+      "genre": "Podcast",
+      "durationMs": 2797292,
+      "durationIso": "PT46M37S",
+      "cues": "assets/podcasts/4o-2026-11-25-cues.json",
+      "audio": {
+        "provider": "private-library",
+        "publicPath": "assets/podcasts/4o-2026-11-25.m4a",
+        "mimeType": "audio/mp4",
+        "container": "m4a",
+        "codec": "aac",
+        "bytes": 23003477
+      },
+      "rights": {
+        "status": "direct-permission",
+        "rightsHolder": "RG",
+        "credit": "Ep. 01 · Wed, Nov 25, 2026 · Live per-sentence cadence variance.",
+        "sourceLabel": "RG Broadcast ↗",
+        "sourceUrl": "https://doomswitch541-prog.github.io/music/broadcast/",
+        "license": null
+      }
+    }
+  ]
+}
